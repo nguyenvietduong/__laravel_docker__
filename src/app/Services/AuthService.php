@@ -107,6 +107,24 @@ class AuthService
     }
 
     // -------------------------------------------------------
+    // ĐĂNG KÝ
+    // -------------------------------------------------------
+
+    /**
+     * Tạo tài khoản mới và tự đăng nhập.
+     */
+    public function register(array $data): User
+    {
+        return $this->userRepo->create([
+            'name'     => $data['name'],
+            'email'    => $data['email'],
+            'password' => $data['password'],
+            'role'     => User::ROLE_EMPLOYEE,
+            'is_active' => true,
+        ]);
+    }
+
+    // -------------------------------------------------------
     // RESET MẬT KHẨU — Từ link trong email
     // -------------------------------------------------------
 

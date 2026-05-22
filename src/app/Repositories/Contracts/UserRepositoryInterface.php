@@ -26,4 +26,9 @@ interface UserRepositoryInterface
      * Cập nhật thông tin đăng nhập (IP + thời gian).
      */
     public function updateLoginInfo(User $user, string $ip): void;
+
+    /**
+     * Tạo user mới.
+     */
+    public function create(array $data): User;
 }

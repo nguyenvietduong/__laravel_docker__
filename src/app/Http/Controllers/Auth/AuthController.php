@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ChangePasswordRequest;
 use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
 use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Services\AuthService;
 use Illuminate\Http\RedirectResponse;
@@ -66,6 +67,30 @@ class AuthController extends Controller
         return redirect()
             ->intended(route('dashboard'))
             ->with('success', 'Đăng nhập thành công!');
+    }
+
+    // -------------------------------------------------------
+    // REGISTER
+    // -------------------------------------------------------
+
+    public function showRegister(): View|RedirectResponse
+    {
+        if (Auth::check()) {
+            return redirect()->route('dashboard');
+        }
+        return view('auth.register');
+    }
+
+    public function register(RegisterRequest $request): RedirectResponse
+    {
+        $user = $this->authService->register($request->only('name', 'email', 'password'));
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->route('dashboard')
+            ->with('success', 'Chào mừng bạn đến với Won Media!');
     }
 
     // -------------------------------------------------------

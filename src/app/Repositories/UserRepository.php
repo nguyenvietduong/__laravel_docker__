@@ -49,4 +49,12 @@ class UserRepository implements UserRepositoryInterface
             'last_login_ip' => $ip,
         ]);
     }
+
+    /**
+     * Tạo user mới với role mặc định là employee.
+     */
+    public function create(array $data): User
+    {
+        return $this->model->create($data);
+    }
 }

@@ -1,45 +1,62 @@
-{{-- resources/views/auth/reset-password.blade.php --}}
 @extends('layouts.auth')
 @section('title', 'Đặt lại mật khẩu')
 
+@section('form-title')
+Đặt lại mật khẩu
+@endsection
+
+@section('form-sub', 'Tạo mật khẩu mới cho tài khoản của bạn')
+
 @section('content')
-<h2 class="text-lg font-semibold text-gray-600 text-center mb-6">Đặt lại mật khẩu</h2>
-
 <form method="POST" action="{{ route('password.update') }}">
-    @csrf
+  @csrf
+  <input type="hidden" name="token" value="{{ $token }}"/>
 
-    {{-- Token ẩn —  bắt buộc để Password broker xác thực --}}
-    <input type="hidden" name="token" value="{{ $token }}">
-
-    <div class="mb-4">
-        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input type="email" name="email" value="{{ old('email', request('email')) }}"
-            class="w-full px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
-                   @error('email') border-red-400 @else border-gray-300 @enderror">
-        @error('email')
-            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-        @enderror
+  <div class="field-group">
+    <label class="field-label" for="email">Email</label>
+    <div class="input-wrap">
+      <input type="email" id="email" name="email"
+             value="{{ old('email', request('email')) }}"
+             placeholder="ten@wonmedia.com" autocomplete="email"
+             @class(['is-error' => $errors->has('email')])/>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="M2 7l10 7 10-7"/>
+      </svg>
     </div>
+    @error('email')<p class="field-error">{{ $message }}</p>@enderror
+  </div>
 
-    <div class="mb-4">
-        <label class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu mới</label>
-        <input type="password" name="password"
-            class="w-full px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500
-                   @error('password') border-red-400 @else border-gray-300 @enderror">
-        @error('password')
-            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-        @enderror
+  <div class="field-group">
+    <label class="field-label" for="password">Mật khẩu mới</label>
+    <div class="input-wrap">
+      <input type="password" id="password" name="password"
+             placeholder="••••••••" autocomplete="new-password"
+             @class(['is-error' => $errors->has('password')])/>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
     </div>
+    @error('password')<p class="field-error">{{ $message }}</p>@enderror
+  </div>
 
-    <div class="mb-6">
-        <label class="block text-sm font-medium text-gray-700 mb-1">Xác nhận mật khẩu mới</label>
-        <input type="password" name="password_confirmation"
-            class="w-full px-4 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 border-gray-300">
+  <div class="field-group">
+    <label class="field-label" for="password_confirmation">Xác nhận mật khẩu mới</label>
+    <div class="input-wrap">
+      <input type="password" id="password_confirmation" name="password_confirmation"
+             placeholder="••••••••" autocomplete="new-password"/>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
     </div>
+  </div>
 
-    <button type="submit"
-        class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition">
-        Đặt lại mật khẩu
-    </button>
+  <button type="submit" class="btn-submit">Đặt lại mật khẩu</button>
+
+  <div class="form-footer" style="margin-top:16px;">
+    <a href="{{ route('login') }}">← Quay lại đăng nhập</a>
+  </div>
 </form>
 @endsection

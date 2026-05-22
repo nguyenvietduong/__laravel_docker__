@@ -2,6 +2,10 @@
 // routes/web.php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Models\Department;
+use App\Models\Employee;
+use App\Models\LeaveRequest;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 // -------------------------------------------------------
@@ -10,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/login',          [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login',         [AuthController::class, 'login'])->name('login.post');
+
+    Route::get('/register',       [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register',      [AuthController::class, 'register'])->name('register.post');
 
     Route::get('/forgot-password',  [AuthController::class, 'showForgotPassword'])->name('password.request');
     Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
@@ -22,7 +29,16 @@ Route::middleware('guest')->group(function () {
 // AUTH REQUIRED
 // -------------------------------------------------------
 Route::middleware(['auth', 'must.change.password'])->group(function () {
-    Route::get('/dashboard', fn() => view('dashboard'))->name('dashboard');
+    Route::get('/dashboard', function () {
+        return view('dashboard', [
+            'stats' => [
+                'employees'     => Employee::count(),
+                'departments'   => Department::count(),
+                'leave_pending' => LeaveRequest::where('status', 'pending')->count(),
+                'users'         => User::count(),
+            ],
+        ]);
+    })->name('dashboard');
 });
 
 Route::middleware('auth')->group(function () {
