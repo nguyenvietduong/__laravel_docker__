@@ -24,7 +24,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('late_threshold_minutes')->default(15); // Sau N phút là muộn
 
             // Ngày làm việc trong tuần (JSON array: [1,2,3,4,5] = T2-T6)
-            $table->json('work_days')->default('[1,2,3,4,5]');
+            $table->json('work_days')->nullable();
 
             $table->boolean('is_default')->default(false);
             $table->boolean('is_active')->default(true);
