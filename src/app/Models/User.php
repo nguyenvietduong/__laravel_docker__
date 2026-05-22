@@ -136,4 +136,12 @@ class User extends Authenticatable
             'last_login_ip' => $ipAddress,
         ]);
     }
+
+    /**
+     * Liên kết đến hồ sơ nhân viên của user này (nếu có).
+     */
+    public function employee()
+    {
+        return $this->hasOne(Employee::class, 'user_id');
+    }
 }

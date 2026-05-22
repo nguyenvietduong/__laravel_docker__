@@ -16,12 +16,12 @@ class AttendanceLog extends Model
     ];
 
     protected $casts = [
-        'date' => 'date',
-        'check_in' => 'time',
-        'check_out' => 'time',
-        'work_hours' => 'decimal:2',
+        'date'           => 'date',
+        'check_in'       => 'string',
+        'check_out'      => 'string',
+        'work_hours'     => 'decimal:2',
         'overtime_hours' => 'decimal:2',
-        'is_manual' => 'boolean',
+        'is_manual'      => 'boolean',
     ];
 
     public function employee()

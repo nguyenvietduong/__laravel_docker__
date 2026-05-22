@@ -14,12 +14,12 @@ class WorkSchedule extends Model
     ];
 
     protected $casts = [
-        'check_in_time' => 'time',
-        'check_out_time' => 'time',
+        'check_in_time'          => 'string',
+        'check_out_time'         => 'string',
         'late_threshold_minutes' => 'integer',
-        'work_days' => 'array',
-        'is_default' => 'boolean',
-        'is_active' => 'boolean',
+        'work_days'              => 'array',
+        'is_default'             => 'boolean',
+        'is_active'              => 'boolean',
     ];
 
     public function employees()

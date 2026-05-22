@@ -29,7 +29,7 @@ class AuthController extends Controller
     public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect($this->homeRoute());
         }
         return view('auth.login');
     }
@@ -65,7 +65,7 @@ class AuthController extends Controller
         }
 
         return redirect()
-            ->intended(route('dashboard'))
+            ->intended($this->homeRoute())
             ->with('success', 'Đăng nhập thành công!');
     }
 
@@ -76,7 +76,7 @@ class AuthController extends Controller
     public function showRegister(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect($this->homeRoute());
         }
         return view('auth.register');
     }
@@ -132,8 +132,7 @@ class AuthController extends Controller
             ]);
         }
 
-        return redirect()
-            ->route('dashboard')
+        return redirect($this->homeRoute())
             ->with('success', 'Đổi mật khẩu thành công!');
     }
 
@@ -153,6 +152,18 @@ class AuthController extends Controller
         return $status === Password::RESET_LINK_SENT
             ? back()->with('success', 'Link đặt lại mật khẩu đã được gửi về email!')
             : back()->withErrors(['email' => 'Không thể gửi email, thử lại sau.']);
+    }
+
+    // -------------------------------------------------------
+    // HELPER
+    // -------------------------------------------------------
+
+    private function homeRoute(): string
+    {
+        $role = Auth::user()?->role ?? 'employee';
+        return in_array($role, ['super_admin', 'hr_manager', 'manager'])
+            ? route('admin.dashboard')
+            : route('dashboard');
     }
 
     // -------------------------------------------------------

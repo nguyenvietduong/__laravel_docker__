@@ -15,7 +15,7 @@ Chào mừng<br/>trở lại 👋
     <label class="field-label" for="email">Email</label>
     <div class="input-wrap">
       <input type="email" id="email" name="email" value="{{ old('email') }}"
-             placeholder="ten@wonmedia.com" autocomplete="email" autofocus
+             placeholder="ten@wonmedia.com" autocomplete="email" autocomplete="off"
              @class(['is-error' => $errors->has('email')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="2" y="4" width="20" height="16" rx="3"/>
@@ -29,7 +29,7 @@ Chào mừng<br/>trở lại 👋
     <label class="field-label" for="password">Mật khẩu</label>
     <div class="input-wrap">
       <input type="password" id="password" name="password"
-             placeholder="••••••••" autocomplete="current-password"
+             placeholder="••••••••" autocomplete="new-password"
              @class(['is-error' => $errors->has('password')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="3" y="11" width="18" height="11" rx="2"/>

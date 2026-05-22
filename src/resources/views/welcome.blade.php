@@ -1,3 +1,12 @@
+@php
+    if (auth()->check()) {
+        $role = auth()->user()->role ?? 'employee';
+        $url = in_array($role, ['super_admin', 'hr_manager', 'manager'])
+            ? route('admin.dashboard') : route('dashboard');
+        header('Location: ' . $url); exit;
+    }
+    header('Location: ' . route('login')); exit;
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>

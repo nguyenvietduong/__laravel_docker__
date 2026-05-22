@@ -17,7 +17,7 @@
     <div class="input-wrap">
       <input type="email" id="email" name="email"
              value="{{ old('email', request('email')) }}"
-             placeholder="ten@wonmedia.com" autocomplete="email"
+             placeholder="ten@wonmedia.com" autocomplete="off"
              @class(['is-error' => $errors->has('email')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="2" y="4" width="20" height="16" rx="3"/>

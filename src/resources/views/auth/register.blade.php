@@ -15,7 +15,7 @@ Tạo tài khoản mới
     <label class="field-label" for="name">Họ và tên</label>
     <div class="input-wrap">
       <input type="text" id="name" name="name" value="{{ old('name') }}"
-             placeholder="Nguyễn Văn A" autocomplete="name" autofocus
+             placeholder="Nguyễn Văn A" autocomplete="off" autofocus
              @class(['is-error' => $errors->has('name')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
@@ -29,7 +29,7 @@ Tạo tài khoản mới
     <label class="field-label" for="email">Email</label>
     <div class="input-wrap">
       <input type="email" id="email" name="email" value="{{ old('email') }}"
-             placeholder="ten@wonmedia.com" autocomplete="email"
+             placeholder="ten@wonmedia.com" autocomplete="off"
              @class(['is-error' => $errors->has('email')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="2" y="4" width="20" height="16" rx="3"/>

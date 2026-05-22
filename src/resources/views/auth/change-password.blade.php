@@ -15,7 +15,7 @@
     <label class="field-label" for="current_password">Mật khẩu hiện tại</label>
     <div class="input-wrap">
       <input type="password" id="current_password" name="current_password"
-             placeholder="••••••••" autocomplete="current-password"
+             placeholder="••••••••" autocomplete="new-password"
              @class(['is-error' => $errors->has('current_password')])/>
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <rect x="3" y="11" width="18" height="11" rx="2"/>

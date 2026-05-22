@@ -169,6 +169,11 @@
       background: transparent; color: #c0392b;
     }
     .topbar-btn-danger:hover { background: rgba(192,57,43,.08); }
+    .topbar-btn-admin {
+      background: rgba(26,77,46,.08); color: var(--g1);
+      border: 1px solid rgba(26,77,46,.15);
+    }
+    .topbar-btn-admin:hover { background: var(--g1); color: #fff; }
 
     /* ===== CONTENT ===== */
     .content {
@@ -203,9 +208,9 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <div class="sidebar-brand-icon">
-        <svg width="18" height="14" viewBox="0 0 34 28" fill="none">
-          <path d="M2 3L8 25L17 10L26 25L32 3" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <div class="sidebar-brand-icon" style="background:rgba(255,255,255,.1);border:1.5px solid rgba(229,57,53,.6);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <polyline points="4,13 9,19 20,7" stroke="#e53935" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div>
@@ -316,6 +321,16 @@
       <div class="topbar-right">
 
         @yield('topbar-actions')
+
+        @if(Auth::user()->isManagerOrAbove())
+        <a href="{{ route('admin.dashboard') }}" class="topbar-btn topbar-btn-admin">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Admin Panel
+        </a>
+        @endif
 
         <form method="POST" action="{{ route('logout') }}" style="display:inline">
           @csrf
